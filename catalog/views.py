@@ -1,9 +1,14 @@
-from django.shortcuts import render
+
+from django.views.generic import ListView, TemplateView
+
+from catalog.models import Product
 
 
-def home(request):
-    return render(request, "catalog/home.html")
+class HomeView(ListView):
+    model = Product
+    template_name = "catalog/home.html"
+    context_object_name = "products"
 
 
-def contacts(request):
-    return render(request, "catalog/contacts.html")
+class ContactsView(TemplateView):
+    template_name = "catalog/contacts.html"
