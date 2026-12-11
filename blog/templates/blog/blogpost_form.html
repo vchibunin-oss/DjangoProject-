@@ -1,0 +1,20 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}
+    {% if object %}Редактировать статью{% else %}Создать статью{% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if object %}Редактировать статью{% else %}Создать статью{% endif %}
+    </h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <a href="{% url 'blog:blogpost_list' %}">Назад к блогу</a>
+{% endblock %}
