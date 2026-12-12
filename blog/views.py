@@ -43,7 +43,12 @@ class BlogPostUpdateView(UpdateView):
     model = BlogPost
     template_name = "blog/blogpost_form.html"
     fields = ["title", "content", "preview", "is_published"]
-    success_url = "/blogs/{id}/"
+
+    def get_success_url(self):
+        return reverse_lazy(
+            "blog:blogpost_detail",
+            kwargs={"pk": self.object.pk},
+        )
 
 
 class BlogPostDeleteView(DeleteView):
