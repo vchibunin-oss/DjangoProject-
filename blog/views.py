@@ -43,6 +43,7 @@ class BlogPostUpdateView(UpdateView):
     model = BlogPost
     template_name = "blog/blogpost_form.html"
     fields = ["title", "content", "preview", "is_published"]
+    success_url = "/blogs/{id}/"
 
 
 class BlogPostDeleteView(DeleteView):
