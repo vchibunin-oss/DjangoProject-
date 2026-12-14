@@ -1,11 +1,53 @@
+
 {% extends "catalog/base.html" %}
 
 {% block title %}Блог{% endblock %}
 
+{% block css %}
+    article {
+        padding: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    article h3 {
+        margin-top: 0;
+    }
+
+    article img {
+        display: block;
+        max-width: 200px;
+        height: auto;
+        margin: 10px 0;
+        border-radius: 6px;
+    }
+
+    article p {
+        line-height: 1.5;
+    }
+
+    .create-post {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 15px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+    }
+
+    .create-post:hover {
+        background-color: #0056b3;
+        color: white;
+        text-decoration: none;
+    }
+{% endblock %}
+
 {% block content %}
     <h2>Наш блог</h2>
 
-    <a href="{% url 'blog:blogpost_create' %}">Создать статью</a>
+    <a class="create-post" href="{% url 'blog:blogpost_create' %}">
+        Создать статью
+    </a>
 
     {% for post in posts %}
         <article>
@@ -16,10 +58,11 @@
             </h3>
 
             {% if post.preview %}
-                <img src="{{ post.preview.url }}" alt="{{ post.title }}" width="200">
+                <img src="{{ post.preview.url }}" alt="{{ post.title }}">
             {% endif %}
 
             <p>{{ post.content|truncatechars:150 }}</p>
+
             <p>Просмотров: {{ post.views_count }}</p>
         </article>
     {% empty %}

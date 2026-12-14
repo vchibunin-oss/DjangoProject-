@@ -1,16 +1,50 @@
+
 {% extends "catalog/base.html" %}
 
 {% block title %}Удаление статьи{% endblock %}
 
+{% block css %}
+    .delete-confirmation {
+        max-width: 600px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .delete-confirmation p {
+        line-height: 1.5;
+    }
+
+    .delete-confirmation button {
+        padding: 10px 20px;
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .delete-confirmation button:hover {
+        background-color: #b02a37;
+    }
+
+    .delete-confirmation a {
+        display: inline-block;
+        margin-top: 15px;
+    }
+{% endblock %}
+
 {% block content %}
-    <h2>Удалить статью?</h2>
+    <div class="delete-confirmation">
+        <h2>Удалить статью?</h2>
 
-    <p>Вы действительно хотите удалить статью «{{ object.title }}»?</p>
+        <p>Вы действительно хотите удалить статью «{{ object.title }}»?</p>
 
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Да, удалить</button>
-    </form>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Да, удалить</button>
+        </form>
 
-    <a href="{% url 'blog:blogpost_detail' object.pk %}">Отмена</a>
+        <a href="{% url 'blog:blogpost_detail' object.pk %}">Отмена</a>
+    </div>
 {% endblock %}
