@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>{% block title %}Мой сайт{% endblock %}</title>
 
     <style>
@@ -46,12 +45,9 @@
         {% endblock %}
     </style>
 </head>
-
 <body>
-
     <header>
         <h1>Мой сайт</h1>
-
         {% include "catalog/menu.html" %}
     </header>
 
@@ -59,6 +55,5 @@
         {% block content %}
         {% endblock %}
     </main>
-
 </body>
 </html>
