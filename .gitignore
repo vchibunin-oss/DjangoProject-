@@ -12,7 +12,15 @@ __pycache__/
 
 # Django database
 *.sqlite3
-db.sqlite3
 
 # Environment variables
 .env
+
+# macOS
+.DS_Store
+
+# Pytest
+.pytest_cache/
+
+# Media files
+media/

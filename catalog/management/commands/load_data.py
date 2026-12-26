@@ -13,6 +13,4 @@ class Command(BaseCommand):
 
         call_command("loaddata", "catalog_data.json")
 
-        self.stdout.write(
-            self.style.SUCCESS("Тестовые данные успешно загружены!")
-        )
+        self.stdout.write(self.style.SUCCESS("Тестовые данные успешно загружены!"))
