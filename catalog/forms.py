@@ -24,35 +24,21 @@ class ProductForm(forms.ModelForm):
             "image",
             "category",
             "price",
+            "is_available",
         ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        for field in self.fields.values():
-            field.widget.attrs.update(
-                {
-                    "class": "form-control",
-                }
-            )
+        for field_name, field in self.fields.items():
+            if field_name == "is_available":
+                field.widget.attrs.update({"class": "form-check-input"})
+            elif field_name == "category":
+                field.widget.attrs.update({"class": "form-select"})
+            else:
+                field.widget.attrs.update({"class": "form-control"})
 
-        self.fields["description"].widget.attrs.update(
-            {
-                "rows": 4,
-            }
-        )
-
-        self.fields["image"].widget.attrs.update(
-            {
-                "class": "form-control",
-            }
-        )
-
-        self.fields["category"].widget.attrs.update(
-            {
-                "class": "form-select",
-            }
-        )
+        self.fields["description"].widget.attrs.update({"rows": 4})
 
     def clean_name(self):
         name = self.cleaned_data.get("name", "")
